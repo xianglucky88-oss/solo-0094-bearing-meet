@@ -1,0 +1,362 @@
+{
+  "name": "听波赛",
+  "project_shape": "frontend",
+  "modules": [
+    {
+      "id": "domain/actions",
+      "file": "domain/actions.js"
+    },
+    {
+      "id": "domain/bearing",
+      "file": "domain/bearing.js"
+    },
+    {
+      "id": "domain/controls",
+      "file": "domain/controls.js"
+    },
+    {
+      "id": "domain/course",
+      "file": "domain/course.js"
+    },
+    {
+      "id": "domain/evidence",
+      "file": "domain/evidence.js"
+    },
+    {
+      "id": "domain/format",
+      "file": "domain/format.js"
+    },
+    {
+      "id": "domain/guard",
+      "file": "domain/guard.js"
+    },
+    {
+      "id": "domain/map",
+      "file": "domain/map.js"
+    },
+    {
+      "id": "domain/match",
+      "file": "domain/match.js"
+    },
+    {
+      "id": "domain/opponent",
+      "file": "domain/opponent.js"
+    },
+    {
+      "id": "domain/product",
+      "file": "domain/product.js"
+    },
+    {
+      "id": "domain/route",
+      "file": "domain/route.js"
+    },
+    {
+      "id": "domain/runner",
+      "file": "domain/runner.js"
+    },
+    {
+      "id": "domain/sample",
+      "file": "domain/sample.js"
+    },
+    {
+      "id": "domain/scoring",
+      "file": "domain/scoring.js"
+    },
+    {
+      "id": "domain/seed",
+      "file": "domain/seed.js"
+    },
+    {
+      "id": "domain/signals",
+      "file": "domain/signals.js"
+    },
+    {
+      "id": "domain/snapshot",
+      "file": "domain/snapshot.js"
+    },
+    {
+      "id": "domain/svg",
+      "file": "domain/svg.js"
+    },
+    {
+      "id": "domain/terrain",
+      "file": "domain/terrain.js"
+    },
+    {
+      "id": "domain/views",
+      "file": "domain/views.js"
+    },
+    {
+      "id": "tools/assets",
+      "file": "tools/assets.js"
+    },
+    {
+      "id": "tools/build",
+      "file": "tools/build.js"
+    },
+    {
+      "id": "tools/check",
+      "file": "tools/check.js"
+    },
+    {
+      "id": "tools/modules",
+      "file": "tools/modules.js"
+    },
+    {
+      "id": "tools/serve",
+      "file": "tools/serve.js"
+    },
+    {
+      "id": "tools/usage-check",
+      "file": "tools/usage-check.js"
+    },
+    {
+      "id": "ui/app",
+      "file": "ui/app.js"
+    },
+    {
+      "id": "ui/commands",
+      "file": "ui/commands.js"
+    },
+    {
+      "id": "ui/dom",
+      "file": "ui/dom.js"
+    },
+    {
+      "id": "ui/download",
+      "file": "ui/download.js"
+    },
+    {
+      "id": "ui/exports",
+      "file": "ui/exports.js"
+    },
+    {
+      "id": "ui/inputs",
+      "file": "ui/inputs.js"
+    },
+    {
+      "id": "ui/metrics",
+      "file": "ui/metrics.js"
+    },
+    {
+      "id": "ui/navigation",
+      "file": "ui/navigation.js"
+    },
+    {
+      "id": "ui/proof",
+      "file": "ui/proof.js"
+    },
+    {
+      "id": "ui/read-source",
+      "file": "ui/read-source.js"
+    },
+    {
+      "id": "ui/records",
+      "file": "ui/records.js"
+    },
+    {
+      "id": "ui/screen",
+      "file": "ui/screen.js"
+    },
+    {
+      "id": "ui/session",
+      "file": "ui/session.js"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "field",
+      "name": "现场地图",
+      "entry": "浏览器工作流“现场地图”",
+      "steps": [
+        "载入训练场",
+        "移动并现场确认"
+      ],
+      "success": "地图呈现双方与地形，玩家真实耗时和确认状态更新",
+      "failure": "拒绝移至不相邻或不可步行的格点",
+      "verification": "node tools/check.js field",
+      "module_ids": [
+        "domain/course",
+        "domain/map",
+        "domain/runner",
+        "domain/views"
+      ]
+    },
+    {
+      "id": "windows",
+      "name": "发射排班",
+      "entry": "浏览器工作流“发射排班”",
+      "steps": [
+        "检查排班",
+        "在当前刻监听"
+      ],
+      "success": "发射状态与下一窗口等待刻数对应",
+      "failure": "静默台没有有效方位，监听仍占一刻",
+      "verification": "node tools/check.js windows",
+      "module_ids": [
+        "domain/signals",
+        "domain/runner",
+        "domain/opponent",
+        "domain/views"
+      ]
+    },
+    {
+      "id": "bearings",
+      "name": "方位读数",
+      "entry": "浏览器工作流“方位读数”",
+      "steps": [
+        "监听信标",
+        "查看观测点和扇区"
+      ],
+      "success": "读数关联台号、时间、观测点及误差",
+      "failure": "听空时缺少方位，不绘制虚构读数",
+      "verification": "node tools/check.js bearings",
+      "module_ids": [
+        "domain/bearing",
+        "domain/runner",
+        "domain/map",
+        "domain/views"
+      ]
+    },
+    {
+      "id": "coverage",
+      "name": "候选地块",
+      "entry": "浏览器工作流“候选地块”",
+      "steps": [
+        "选择台号",
+        "合并读数与排除记录"
+      ],
+      "success": "地图高亮未被证据排除的候选格",
+      "failure": "错误确认过的格点从该台候选中排除",
+      "verification": "node tools/check.js coverage",
+      "module_ids": [
+        "domain/evidence",
+        "domain/bearing",
+        "domain/course",
+        "domain/views"
+      ]
+    },
+    {
+      "id": "range",
+      "name": "行动范围",
+      "entry": "浏览器工作流“行动范围”",
+      "steps": [
+        "查看短时可达地图",
+        "比较最快刻数"
+      ],
+      "success": "可达格按真实地形成本与剩余时间推得",
+      "failure": "超过剩余刻数的路线不进入结果",
+      "verification": "node tools/check.js range",
+      "module_ids": [
+        "domain/route",
+        "domain/terrain",
+        "domain/match",
+        "domain/views"
+      ]
+    },
+    {
+      "id": "terrain",
+      "name": "地形计时",
+      "entry": "浏览器工作流“地形计时”",
+      "steps": [
+        "载入封闭及慢行格",
+        "检查行动消耗"
+      ],
+      "success": "地图区分封闭与慢行，进入慢行格多耗一刻",
+      "failure": "封闭和地图外坐标不能进入",
+      "verification": "node tools/check.js terrain",
+      "module_ids": [
+        "domain/terrain",
+        "domain/actions",
+        "domain/course",
+        "domain/views"
+      ]
+    },
+    {
+      "id": "duel",
+      "name": "双人赛况",
+      "entry": "浏览器工作流“双人赛况”",
+      "steps": [
+        "推进玩家行动",
+        "同步对手行动"
+      ],
+      "success": "双方保持独立位置及已确认信标",
+      "failure": "对手不能执行完成刻超出当前玩家刻的行动",
+      "verification": "node tools/check.js duel",
+      "module_ids": [
+        "domain/match",
+        "domain/opponent",
+        "domain/runner",
+        "domain/views"
+      ]
+    },
+    {
+      "id": "ranking",
+      "name": "争先计分",
+      "entry": "浏览器工作流“争先计分”",
+      "steps": [
+        "确认同台信标",
+        "查看比分"
+      ],
+      "success": "按确认数量和首证时间计分",
+      "failure": "错误确认不得分，同刻确认双方都获首证加分",
+      "verification": "node tools/check.js ranking",
+      "module_ids": [
+        "domain/scoring",
+        "domain/runner",
+        "domain/match",
+        "domain/views"
+      ]
+    },
+    {
+      "id": "review",
+      "name": "逐轮回看",
+      "entry": "浏览器工作流“逐轮回看”",
+      "steps": [
+        "执行若干操作",
+        "阅读事件序列"
+      ],
+      "success": "逐项保留完成刻、结果及位置",
+      "failure": "非法动作不追加事件",
+      "verification": "node tools/check.js review",
+      "module_ids": [
+        "domain/runner",
+        "domain/match",
+        "domain/snapshot",
+        "domain/views"
+      ]
+    },
+    {
+      "id": "save",
+      "name": "赛况保存",
+      "entry": "浏览器工作流“赛况保存”",
+      "steps": [
+        "导出赛况",
+        "重导入并复算"
+      ],
+      "success": "重放复现原玩家状态",
+      "failure": "拒绝版本不匹配或存在非法动作的回放",
+      "verification": "node tools/check.js save",
+      "module_ids": [
+        "domain/snapshot",
+        "domain/match",
+        "domain/course",
+        "domain/views"
+      ]
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "现场地图",
+      "发射排班",
+      "方位读数",
+      "候选地块",
+      "行动范围",
+      "地形计时",
+      "双人赛况",
+      "争先计分",
+      "逐轮回看",
+      "赛况保存"
+    ]
+  }
+}

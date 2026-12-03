@@ -1,0 +1,51 @@
+{
+  "language": "JavaScript",
+  "project_shape": "frontend",
+  "source_extensions": [
+    ".js"
+  ],
+  "build_command": "npm run build",
+  "testing": "deferred",
+  "workflow_checks": [
+    {
+      "workflow_id": "field",
+      "command": "node tools/check.js field"
+    },
+    {
+      "workflow_id": "windows",
+      "command": "node tools/check.js windows"
+    },
+    {
+      "workflow_id": "bearings",
+      "command": "node tools/check.js bearings"
+    },
+    {
+      "workflow_id": "coverage",
+      "command": "node tools/check.js coverage"
+    },
+    {
+      "workflow_id": "range",
+      "command": "node tools/check.js range"
+    },
+    {
+      "workflow_id": "terrain",
+      "command": "node tools/check.js terrain"
+    },
+    {
+      "workflow_id": "duel",
+      "command": "node tools/check.js duel"
+    },
+    {
+      "workflow_id": "ranking",
+      "command": "node tools/check.js ranking"
+    },
+    {
+      "workflow_id": "review",
+      "command": "node tools/check.js review"
+    },
+    {
+      "workflow_id": "save",
+      "command": "node tools/check.js save"
+    }
+  ]
+}
