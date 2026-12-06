@@ -19,6 +19,6 @@ export function verify(product, view) {
     if (view.id === 'review')
         assert.equal(result.rows.length, 3);
     if (view.id === 'windows')
-        assert.equal(result.rows.length, 3);
+        assert.equal(result.rows.length, initial.field.beacons.length);
     return result;
 }
