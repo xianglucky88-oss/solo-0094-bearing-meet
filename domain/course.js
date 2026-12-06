@@ -1,6 +1,7 @@
 import { integer, revision, sequence, requireThat } from './guard.js';
 import { grid, key, moves } from './terrain.js';
 import { generator } from './seed.js';
+import { parseOrders } from './wager.js';
 export function course(input) {
     revision(input);
     const size = integer(input.size, 5, 15, '场地边长');
@@ -26,5 +27,6 @@ export function course(input) {
     const pool = cells.filter(p => start.every(s => key(s) !== key(p)) && !rough.has(key(p)));
     requireThat(pool.length >= 3, '可布设的信标位置不足。');
     const beacons = ['A', 'B', 'C'].map((id, index) => ({ id, offset: index * 2, point: pool.splice(random(pool.length), 1)[0] }));
-    return { ...map, start, cells, seed, beacons, limit: integer(input.limit, 8, 120, '比赛时限') };
+    const limit = integer(input.limit, 8, 120, '比赛时限');
+    return { ...map, start, cells, seed, beacons, limit, orders: parseOrders(input, limit) };
 }
