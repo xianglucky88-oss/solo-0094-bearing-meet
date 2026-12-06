@@ -6,7 +6,10 @@
   "scripts": {
     "build": "node tools/build.js",
     "start": "node tools/serve.js",
-    "check": "node tools/check.js"
+    "check": "node tools/check.js",
+    "check:broadcast": "node tools/check-broadcast.js",
+    "broadcast": "node tools/broadcast.js",
+    "test": "node --test tests/*.test.js"
   },
   "engines": {
     "node": ">=20"
