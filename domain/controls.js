@@ -1,6 +1,8 @@
 import { moves, cost } from './terrain.js';
 import { over, turn } from './match.js';
 export function controls(state) {
+    if (state.view === 'echo')
+        return [];
     const current = state.result, { field, player } = current;
     const ids = field.beacons.map(b => [b.id, `信标 ${b.id}`]);
     const id = state.options.id ?? ids[0][0];

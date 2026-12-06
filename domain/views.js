@@ -7,6 +7,7 @@ import { reachable } from './route.js';
 import { emitting, windowWait } from './signals.js';
 import { scores } from './scoring.js';
 import { replayFile } from './snapshot.js';
+import { echoDemoView } from './echo-demo.js';
 export function views() {
     const defs = [
         ['field', '现场地图', (s) => ({ metrics: [['刻数', s.player.tick], ['剩余', s.field.limit - s.player.tick]], description: '绿色为玩家，橙色为对手。只在脚下检查对应台号。' })],
@@ -19,6 +20,7 @@ export function views() {
         ['ranking', '争先计分', (s) => ({ columns: ['选手', '确认', '抢先', '分数'], rows: scores([s.player, s.bot]).map((r, i) => [i === 0 ? '玩家' : '对手', r.finds, r.early, r.points]), description: '每站确认 3 分，最早完成加 2 分，同刻并列。' })],
         ['review', '逐轮回看', (s) => ({ columns: ['完成刻', '行动', '台号', '停留点', '结果'], rows: s.player.events.map(e => [e.tick, { listen: '听测', move: '移动', confirm: '确认', wait: '等待' }[e.kind], e.id, e.point.join(','), e.outcome]) })],
         ['save', '赛况保存', (s) => ({ metrics: [['已记录指令', s.log.length]], description: '比赛文件保存场地种子和玩家指令。导入后按同一排班和对手规则复算。' })],
+        ['echo', '碎石回声', () => echoDemoView()],
     ];
     return defs.map(([id, label, read]) => ({ id, label, read: (s, o = {}) => ({ art: map(s), metrics: [['选手位置', s.player.point.join(',')]], ...read(s, o) }) }));
 }

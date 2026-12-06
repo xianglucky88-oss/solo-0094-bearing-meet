@@ -9,8 +9,11 @@
 ```sh
 npm run build
 npm run check
+npm run echo
 npm start
 ```
+
+`npm run echo`（或 `node tools/check.js echo`）运行“碎石回声”验收：传播绕路、余响遮听、第 15 刻等待/右移决策、声距四时间边界，以及仅打开 `(0,1)` 时先走 `(0,0)` 的路线。浏览器导航中的“碎石回声”页复用同一领域结果，展示地图、时间线以及传播、遮听、入证记录。
 
 打开 `http://127.0.0.1:4173`。端口可用 `PORT=4180 npm start` 调整。首页会自动载入完整示例，素材 JSON 可直接编辑，或者从本地导入。
 

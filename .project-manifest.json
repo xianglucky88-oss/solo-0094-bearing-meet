@@ -23,6 +23,14 @@
       "file": "domain/evidence.js"
     },
     {
+      "id": "domain/echo",
+      "file": "domain/echo.js"
+    },
+    {
+      "id": "domain/echo-demo",
+      "file": "domain/echo-demo.js"
+    },
+    {
       "id": "domain/format",
       "file": "domain/format.js"
     },
@@ -97,6 +105,10 @@
     {
       "id": "tools/check",
       "file": "tools/check.js"
+    },
+    {
+      "id": "tools/echo-check",
+      "file": "tools/echo-check.js"
     },
     {
       "id": "tools/modules",
@@ -342,6 +354,24 @@
         "domain/match",
         "domain/course",
         "domain/views"
+      ]
+    },
+    {
+      "id": "echo",
+      "name": "碎石回声",
+      "entry": "验收场景 `node tools/check.js echo`",
+      "steps": [
+        "载入 5×5 回声场与声距/留声工单",
+        "规划不被已知余响遮蔽的校听节奏",
+        "回看传播、遮听与实际入证"
+      ],
+      "success": "首案第15刻先等、第20刻在 (4,1) 开听并于第21刻完成；开 (0,1) 版本先走 (0,0) 赶上第20刻发射",
+      "failure": "被遮听测或关窗听测不生成方位，无解沿用原决定",
+      "verification": "node tools/check.js echo",
+      "module_ids": [
+        "domain/echo",
+        "domain/echo-demo",
+        "tools/echo-check"
       ]
     }
   ],
