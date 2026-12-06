@@ -46,6 +46,38 @@
     {
       "workflow_id": "save",
       "command": "node tools/check.js save"
+    },
+    {
+      "workflow_id": "drill-field",
+      "command": "node tools/check.js drill-field"
+    },
+    {
+      "workflow_id": "drill-torque",
+      "command": "node tools/check.js drill-torque"
+    },
+    {
+      "workflow_id": "drill-windows",
+      "command": "node tools/check.js drill-windows"
+    },
+    {
+      "workflow_id": "drill-evidence",
+      "command": "node tools/check.js drill-evidence"
+    },
+    {
+      "workflow_id": "drill-review",
+      "command": "node tools/check.js drill-review"
+    },
+    {
+      "workflow_id": "drill-required",
+      "command": "node tools/check.js drill-required"
+    },
+    {
+      "workflow_id": "drill-solve",
+      "command": "node tools/check.js drill-solve"
+    },
+    {
+      "workflow_id": "drill-save",
+      "command": "node tools/check.js drill-save"
     }
   ]
 }

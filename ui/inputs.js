@@ -1,4 +1,5 @@
 import { readSource } from './read-source.js';
+
 export function bind(apply, sample, feedback) {
     const editor = document.querySelector('#source-text');
     const file = document.querySelector('#source-file');
@@ -24,5 +25,15 @@ export function bind(apply, sample, feedback) {
             file.value = '';
         }
     };
-    document.querySelector('#reset').onclick = () => apply(sample());
+    document.querySelector('#reset').onclick = () => {
+        const mode = (() => {
+            try {
+                return JSON.parse(editor.value).mode === 'drill' ? 'drill' : 'meet';
+            }
+            catch {
+                return 'meet';
+            }
+        })();
+        apply(sample(mode));
+    };
 }

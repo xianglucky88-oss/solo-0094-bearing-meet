@@ -3,6 +3,7 @@ import { metrics } from './metrics.js';
 import { records } from './records.js';
 import { proof } from './proof.js';
 import { exportsPanel } from './exports.js';
+
 export function draw(product, state, select) {
     const view = product.views.find(item => item.id === state.view);
     const result = view.read(state.result, state.options);

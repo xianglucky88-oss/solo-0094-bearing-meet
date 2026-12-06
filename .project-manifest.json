@@ -75,6 +75,38 @@
       "file": "domain/snapshot.js"
     },
     {
+      "id": "domain/drill-field",
+      "file": "domain/drill-field.js"
+    },
+    {
+      "id": "domain/drill-engine",
+      "file": "domain/drill-engine.js"
+    },
+    {
+      "id": "domain/drill-solver",
+      "file": "domain/drill-solver.js"
+    },
+    {
+      "id": "domain/drill-sample",
+      "file": "domain/drill-sample.js"
+    },
+    {
+      "id": "domain/drill-map",
+      "file": "domain/drill-map.js"
+    },
+    {
+      "id": "domain/drill-views",
+      "file": "domain/drill-views.js"
+    },
+    {
+      "id": "domain/drill-product",
+      "file": "domain/drill-product.js"
+    },
+    {
+      "id": "domain/index",
+      "file": "domain/index.js"
+    },
+    {
       "id": "domain/svg",
       "file": "domain/svg.js"
     },
@@ -343,6 +375,140 @@
         "domain/course",
         "domain/views"
       ]
+    },
+    {
+      "id": "drill-field",
+      "name": "演练台面",
+      "entry": "浏览器工作流“演练台面”",
+      "steps": [
+        "载入双席演练素材",
+        "逐拍推进并查看力矩与倾倒"
+      ],
+      "success": "台面呈现两席、力臂、信标与岸格，力矩与稳定性逐拍更新",
+      "failure": "超限时台上人退至本次上台前最后的岸格，监听确认作废",
+      "verification": "node tools/check.js drill-field",
+      "module_ids": [
+        "domain/drill-field",
+        "domain/drill-engine",
+        "domain/drill-map",
+        "domain/drill-views"
+      ]
+    },
+    {
+      "id": "drill-torque",
+      "name": "力矩台况",
+      "entry": "浏览器工作流“力矩台况”",
+      "steps": [
+        "逐拍加总台上负重乘力臂",
+        "对照力矩绝对值上限"
+      ],
+      "success": "等于上限仍稳，超限当拍标记倾倒",
+      "failure": "倾倒当拍仍走完，但台上监听与确认作废",
+      "verification": "node tools/check.js drill-torque",
+      "module_ids": [
+        "domain/drill-engine",
+        "domain/drill-views"
+      ]
+    },
+    {
+      "id": "drill-windows",
+      "name": "六刻发射",
+      "entry": "浏览器工作流“六刻发射”",
+      "steps": [
+        "检查各信标发射偏移",
+        "核对当前刻发射状态"
+      ],
+      "success": "沿用原六刻发射排班，静默台监听仍占一拍",
+      "failure": "发射窗未开的监听不出读数并记原因",
+      "verification": "node tools/check.js drill-windows",
+      "module_ids": [
+        "domain/signals",
+        "domain/drill-field",
+        "domain/drill-views"
+      ]
+    },
+    {
+      "id": "drill-evidence",
+      "name": "取证清单",
+      "entry": "浏览器工作流“取证清单”",
+      "steps": [
+        "查看两席监听读数",
+        "查看成功确认记录"
+      ],
+      "success": "监听按开始刻与按键格出证，确认按结束刻计分",
+      "failure": "倾倒丢证不产生读数或确认",
+      "verification": "node tools/check.js drill-evidence",
+      "module_ids": [
+        "domain/drill-engine",
+        "domain/drill-views"
+      ]
+    },
+    {
+      "id": "drill-review",
+      "name": "两席逐拍",
+      "entry": "浏览器工作流“两席逐拍”",
+      "steps": [
+        "逐拍阅读两席动作",
+        "核对非法指令转等待的原因"
+      ],
+      "success": "每拍保留动作、起讫格、力矩与结果",
+      "failure": "拍初不可执行的手填及甲指令转为等待并记原因",
+      "verification": "node tools/check.js drill-review",
+      "module_ids": [
+        "domain/drill-engine",
+        "domain/drill-views"
+      ]
+    },
+    {
+      "id": "drill-required",
+      "name": "必需取证复盘",
+      "entry": "浏览器工作流“必需取证复盘”",
+      "steps": [
+        "逐项核对必需监听与确认",
+        "区分发射窗未开与倾倒丢证"
+      ],
+      "success": "许可拍内完成的必需项标记完成刻，末拍两席回岸",
+      "failure": "未取证项附发射窗未开、倾倒丢证或许可拍外记录",
+      "verification": "node tools/check.js drill-required",
+      "module_ids": [
+        "domain/drill-field",
+        "domain/drill-engine",
+        "domain/drill-views"
+      ]
+    },
+    {
+      "id": "drill-solve",
+      "name": "电脑安排乙席",
+      "entry": "浏览器工作流“电脑安排乙席”",
+      "steps": [
+        "固定甲席指令",
+        "请电脑在合法乙动作中求解"
+      ],
+      "success": "优先最早完成最后必需取证，再按乙动作次序逐拍取字典序最小方案",
+      "failure": "无解时区分发射窗没开与倾倒丢证，仍可手填复盘",
+      "verification": "node tools/check.js drill-solve",
+      "module_ids": [
+        "domain/drill-solver",
+        "domain/drill-engine",
+        "domain/drill-views"
+      ]
+    },
+    {
+      "id": "drill-save",
+      "name": "演练保存",
+      "entry": "浏览器工作流“演练保存”",
+      "steps": [
+        "导出演练素材与两席指令",
+        "重导入并复算"
+      ],
+      "success": "重放复现两席位置、读数、确认与必需项状态",
+      "failure": "拒绝版本不匹配的演练素材",
+      "verification": "node tools/check.js drill-save",
+      "module_ids": [
+        "domain/drill-views",
+        "domain/drill-product",
+        "domain/format"
+      ]
     }
   ],
   "complexity": {
@@ -356,7 +522,15 @@
       "双人赛况",
       "争先计分",
       "逐轮回看",
-      "赛况保存"
+      "赛况保存",
+      "演练台面",
+      "力矩台况",
+      "六刻发射",
+      "取证清单",
+      "两席逐拍",
+      "必需取证复盘",
+      "电脑安排乙席",
+      "演练保存"
     ]
   }
 }
