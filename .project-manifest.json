@@ -3,8 +3,20 @@
   "project_shape": "frontend",
   "modules": [
     {
+      "id": "domain/archive",
+      "file": "domain/archive.js"
+    },
+    {
       "id": "domain/actions",
       "file": "domain/actions.js"
+    },
+    {
+      "id": "domain/cofreq",
+      "file": "domain/cofreq.js"
+    },
+    {
+      "id": "domain/groups",
+      "file": "domain/groups.js"
     },
     {
       "id": "domain/bearing",
@@ -97,6 +109,10 @@
     {
       "id": "tools/check",
       "file": "tools/check.js"
+    },
+    {
+      "id": "tools/cofreq-check",
+      "file": "tools/cofreq-check.js"
     },
     {
       "id": "tools/modules",
@@ -216,6 +232,28 @@
         "domain/runner",
         "domain/map",
         "domain/views"
+      ]
+    },
+    {
+      "id": "cofreq",
+      "name": "共频收听",
+      "entry": "浏览器工作流“共频收听”",
+      "steps": [
+        "载入 A/B/C 同组且相位为 0/1/4 的 5×5 种子 6 场次",
+        "在 (0,0) 等待一刻后对 G1 开听",
+        "核对东南、西南两条无台号方位及 B=(1,2) 候选",
+        "分支确认失败、存档重开和第 6 刻 A 同格排除"
+      ],
+      "success": "记录起步刻、所在格、可播台集合和重复方位；联合候选与存档分支符合验收",
+      "failure": "资格不符时不计时、不记失败、不推进对手",
+      "verification": "node tools/check.js cofreq",
+      "module_ids": [
+        "domain/groups",
+        "domain/cofreq",
+        "domain/evidence",
+        "domain/runner",
+        "domain/archive",
+        "tools/cofreq-check"
       ]
     },
     {
@@ -343,6 +381,24 @@
         "domain/course",
         "domain/views"
       ]
+    },
+    {
+      "id": "share",
+      "name": "公开分享",
+      "entry": "浏览器工作流“公开分享”",
+      "steps": [
+        "查看本席候选和组听记录",
+        "下载公开分享 JSON",
+        "核对文件不含种子、真实台位和对手证据"
+      ],
+      "success": "公开记录仅由本席可见证据生成，私有赛务存档可恢复双方证据",
+      "failure": "公开文件不得包含 seed、field.beacons 或 bot",
+      "verification": "node tools/check.js share",
+      "module_ids": [
+        "domain/archive",
+        "domain/evidence",
+        "domain/views"
+      ]
     }
   ],
   "complexity": {
@@ -356,7 +412,9 @@
       "双人赛况",
       "争先计分",
       "逐轮回看",
-      "赛况保存"
+      "赛况保存",
+      "共频收听",
+      "公开分享"
     ]
   }
 }

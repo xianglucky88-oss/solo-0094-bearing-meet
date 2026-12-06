@@ -6,7 +6,9 @@
   "scripts": {
     "build": "node tools/build.js",
     "start": "node tools/serve.js",
-    "check": "node tools/check.js"
+    "check": "node tools/check.js",
+    "check:cofreq": "node tools/check.js cofreq",
+    "test": "node tools/check.js"
   },
   "engines": {
     "node": ">=20"

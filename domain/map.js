@@ -1,6 +1,6 @@
 import { svg, line, circle, text } from './svg.js';
 import { key } from './terrain.js';
-export function map(state, highlights = [], traces = []) {
+export function map(state, highlights = [], traces = [], options = {}) {
     const { field, player, bot } = state, size = field.size * 38;
     const center = ([x, y]) => [x * 38 + 27, y * 38 + 27];
     let body = '';
@@ -20,6 +20,9 @@ export function map(state, highlights = [], traces = []) {
         body += text(x - 4, y + 4, f.id, '#fff');
     }
     const [bx, by] = center(bot.point), [px, py] = center(player.point);
-    body += circle(bx + 4, by - 4, 8, '#f2a983') + circle(px - 4, py + 4, 8, '#bee468');
-    return { svg: svg(size + 16, size + 16, body, '场地图，绿点为玩家，橙点为对手') };
+    body += circle(px - 4, py + 4, 8, '#bee468');
+    if (options.showOpponent !== false)
+        body += circle(bx + 4, by - 4, 8, '#f2a983');
+    const label = options.showOpponent === false ? '场地图，绿点为本席玩家' : '场地图，绿点为玩家，橙点为对手';
+    return { svg: svg(size + 16, size + 16, body, label) };
 }

@@ -46,6 +46,14 @@
     {
       "workflow_id": "save",
       "command": "node tools/check.js save"
+    },
+    {
+      "workflow_id": "cofreq",
+      "command": "node tools/check.js cofreq"
+    },
+    {
+      "workflow_id": "share",
+      "command": "node tools/check.js share"
     }
   ]
 }

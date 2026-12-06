@@ -5,7 +5,7 @@ import { describe } from './actions.js';
 import { sequence, requireThat } from './guard.js';
 export function start(input) {
     const field = course(input);
-    const initial = { field, player: createRunner(field.start[0]), bot: createRunner(field.start[1]), log: [] };
+    const initial = { source: input, field, player: createRunner(field.start[0]), bot: createRunner(field.start[1]), log: [] };
     return sequence(input.replay ?? [], 0, field.limit, '行动记录').reduce(turn, initial);
 }
 export const over = state => state.player.tick >= state.field.limit || state.player.finds.length === state.field.beacons.length;

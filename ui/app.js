@@ -13,6 +13,16 @@ bind(source => {
     document.querySelector('#source-text').value = JSON.stringify(state.source, null, 2);
     render();
 }, () => product.sample(), message => { document.querySelector('#notice').textContent = message; });
+document.querySelector('#cofreq-reset').addEventListener('click', () => {
+    try {
+        replaceSource(product, state, product.cofreqSample());
+        document.querySelector('#source-text').value = JSON.stringify(state.source, null, 2);
+        render();
+    }
+    catch (error) {
+        document.querySelector('#notice').textContent = error.message;
+    }
+});
 replaceSource(product, state, product.sample());
 document.querySelector('#source-text').value = JSON.stringify(state.source, null, 2);
 render();
