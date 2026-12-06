@@ -15,7 +15,7 @@ export function map(state, highlights = [], traces = []) {
         const [x, y] = center(r.at), angle = r.sector * Math.PI / 4;
         body += line(x, y, x + 26 * Math.cos(angle), y + 26 * Math.sin(angle), '#ffd28c', 2);
     }
-    for (const f of player.finds) {
+    for (const f of player.finds ?? []) {
         const [x, y] = center(f.point);
         body += text(x - 4, y + 4, f.id, '#fff');
     }

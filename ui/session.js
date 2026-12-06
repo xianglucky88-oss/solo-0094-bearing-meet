@@ -1,7 +1,23 @@
+import { createHandoverWorkbench } from '../domain/handover-workbench.js';
+
 export function createSession(product) {
-    return { source: null, result: null, view: product.views[0].id, options: {}, message: '' };
+    return {
+        source: null,
+        result: null,
+        view: product.views[0].id,
+        options: {},
+        message: '',
+        handover: createHandoverWorkbench(),
+    };
 }
 export function replaceSource(product, state, source) {
     const result = product.load(source);
     Object.assign(state, { source, result, options: {}, message: '素材已载入。' });
+    if (result.mode === 'handover' && result.handover) {
+        state.handover = result.handover;
+        state.view = 'handover';
+        state.message = result.handover.message;
+    } else {
+        state.handover = createHandoverWorkbench();
+    }
 }

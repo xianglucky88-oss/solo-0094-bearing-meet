@@ -31,6 +31,22 @@
       "file": "domain/guard.js"
     },
     {
+      "id": "domain/handover",
+      "file": "domain/handover.js"
+    },
+    {
+      "id": "domain/handover-acceptance",
+      "file": "domain/handover-acceptance.js"
+    },
+    {
+      "id": "domain/handover-scenarios",
+      "file": "domain/handover-scenarios.js"
+    },
+    {
+      "id": "domain/handover-workbench",
+      "file": "domain/handover-workbench.js"
+    },
+    {
       "id": "domain/map",
       "file": "domain/map.js"
     },
@@ -97,6 +113,10 @@
     {
       "id": "tools/check",
       "file": "tools/check.js"
+    },
+    {
+      "id": "tools/handover-check",
+      "file": "tools/handover-check.js"
     },
     {
       "id": "tools/modules",
@@ -343,6 +363,28 @@
         "domain/course",
         "domain/views"
       ]
+    },
+    {
+      "id": "handover",
+      "name": "返站交证",
+      "entry": "浏览器工作流“返站交证”或 node tools/check.js handover",
+      "steps": [
+        "恢复在途位置、持有凭证和已收凭证",
+        "按真实步耗、现场确认、容量和受理窗口规划",
+        "执行取证、返站和子集交验并核对实收账本"
+      ],
+      "success": "种子12720按23/31/37刻实收A/B/C；B=30变体选择A/C；种子1859双席在11/16刻交验并正确计算首交分",
+      "failure": "空交或报未持证不耗时；窗口外凭证保留；非法存档被拒绝",
+      "verification": "node tools/check.js handover",
+      "module_ids": [
+        "domain/handover",
+        "domain/handover-scenarios",
+        "domain/handover-workbench",
+        "domain/handover-acceptance",
+        "domain/controls",
+        "domain/views",
+        "tools/handover-check"
+      ]
     }
   ],
   "complexity": {
@@ -356,7 +398,8 @@
       "双人赛况",
       "争先计分",
       "逐轮回看",
-      "赛况保存"
+      "赛况保存",
+      "返站交证"
     ]
   }
 }

@@ -5,8 +5,11 @@ import { proof } from './proof.js';
 import { exportsPanel } from './exports.js';
 export function draw(product, state, select) {
     const view = product.views.find(item => item.id === state.view);
-    const result = view.read(state.result, state.options);
-    navigation(product.views, view.id, select);
+    const result = view.read(state.result, state.options, state);
+    const navigationViews = state.result?.mode === 'handover'
+        ? product.views.filter(item => item.id === 'handover')
+        : product.views;
+    navigation(navigationViews, view.id, select);
     document.querySelector('#view-title').textContent = view.label;
     document.querySelector('#notice').textContent = state.message;
     document.querySelector('#description').textContent = result.description ?? '';
