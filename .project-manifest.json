@@ -39,6 +39,30 @@
       "file": "domain/match.js"
     },
     {
+      "id": "domain/meet",
+      "file": "domain/meet.js"
+    },
+    {
+      "id": "domain/meet-controls",
+      "file": "domain/meet-controls.js"
+    },
+    {
+      "id": "domain/meet-map",
+      "file": "domain/meet-map.js"
+    },
+    {
+      "id": "domain/meet-session",
+      "file": "domain/meet-session.js"
+    },
+    {
+      "id": "domain/meet-view",
+      "file": "domain/meet-view.js"
+    },
+    {
+      "id": "domain/two-round",
+      "file": "domain/two-round.js"
+    },
+    {
       "id": "domain/opponent",
       "file": "domain/opponent.js"
     },
@@ -97,6 +121,14 @@
     {
       "id": "tools/check",
       "file": "tools/check.js"
+    },
+    {
+      "id": "tools/meet",
+      "file": "tools/meet.js"
+    },
+    {
+      "id": "tools/meet-check",
+      "file": "tools/meet-check.js"
     },
     {
       "id": "tools/modules",
@@ -309,6 +341,28 @@
       ]
     },
     {
+      "id": "meet",
+      "name": "两轮换场",
+      "entry": "浏览器工作流“两轮换场”",
+      "steps": [
+        "校验两个起跑区并按种子布设台位",
+        "枚举起点并最小化同台席间差",
+        "运行交换起点并半转的第二轮",
+        "按折算刻判定首证并加总两轮"
+      ],
+      "success": "输出最优起点、实际与折算刻、逐轮首证、总榜和布场原坐标回看",
+      "failure": "拒绝重叠、封闭、重复或缺区的起跑区输入；非法动作不追加事件",
+      "verification": "node tools/check.js meet",
+      "module_ids": [
+        "domain/meet",
+        "domain/meet-view",
+        "domain/meet-controls",
+        "domain/meet-session",
+        "domain/meet-map",
+        "tools/meet-check"
+      ]
+    },
+    {
       "id": "review",
       "name": "逐轮回看",
       "entry": "浏览器工作流“逐轮回看”",
@@ -355,6 +409,7 @@
       "地形计时",
       "双人赛况",
       "争先计分",
+      "两轮换场",
       "逐轮回看",
       "赛况保存"
     ]

@@ -6,7 +6,10 @@
   "scripts": {
     "build": "node tools/build.js",
     "start": "node tools/serve.js",
-    "check": "node tools/check.js"
+    "check": "node tools/check.js",
+    "check:meet": "node tools/check.js meet",
+    "meet": "node tools/meet.js",
+    "test": "node --test test/*.test.js"
   },
   "engines": {
     "node": ">=20"

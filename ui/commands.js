@@ -1,6 +1,9 @@
 import { element } from './dom.js';
 export function commands(product, state, render) {
-    const commands = (product.controls?.(state) || []).map(control => {
+    const controlList = state.view === 'meet' && product.meetControls
+        ? product.meetControls(state)
+        : (product.controls?.(state) || []);
+    const commands = controlList.map(control => {
         const run = value => {
             try {
                 state.message = control.run(value) || '';

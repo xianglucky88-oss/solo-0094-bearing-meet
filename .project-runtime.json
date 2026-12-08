@@ -40,6 +40,10 @@
       "command": "node tools/check.js ranking"
     },
     {
+      "workflow_id": "meet",
+      "command": "node tools/check.js meet"
+    },
+    {
       "workflow_id": "review",
       "command": "node tools/check.js review"
     },
