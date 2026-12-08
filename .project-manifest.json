@@ -7,6 +7,26 @@
       "file": "domain/actions.js"
     },
     {
+      "id": "domain/broadcast",
+      "file": "domain/broadcast.js"
+    },
+    {
+      "id": "domain/broadcast-config",
+      "file": "domain/broadcast-config.js"
+    },
+    {
+      "id": "domain/broadcast-schedule",
+      "file": "domain/broadcast-schedule.js"
+    },
+    {
+      "id": "domain/broadcast-sample",
+      "file": "domain/broadcast-sample.js"
+    },
+    {
+      "id": "domain/broadcast-snapshot",
+      "file": "domain/broadcast-snapshot.js"
+    },
+    {
       "id": "domain/bearing",
       "file": "domain/bearing.js"
     },
@@ -29,6 +49,10 @@
     {
       "id": "domain/guard",
       "file": "domain/guard.js"
+    },
+    {
+      "id": "domain/load",
+      "file": "domain/load.js"
     },
     {
       "id": "domain/map",
@@ -89,6 +113,10 @@
     {
       "id": "tools/assets",
       "file": "tools/assets.js"
+    },
+    {
+      "id": "tools/broadcast-check",
+      "file": "tools/broadcast-check.js"
     },
     {
       "id": "tools/build",
@@ -343,6 +371,29 @@
         "domain/course",
         "domain/views"
       ]
+    },
+    {
+      "id": "broadcast",
+      "name": "赛场广播",
+      "entry": "浏览器工作流“赛场广播”或“载入广播示例”",
+      "steps": [
+        "载入含广播工单（延时、广播席可用刻、各台许可刻）的素材",
+        "逐刻结算行动、按台数最多与逐刻台号规则播公告",
+        "在公告台格完成限时复核并查看公开计分与回看帧"
+      ],
+      "success": "公告列出台号、台格、实际首证者与首证刻；首证与复核各加两分，对手分数按公开时点呈现，终场只揭晓未公开确认",
+      "failure": "资格不符的复核不走时；无效广播工单在页面报错且原结果保留",
+      "verification": "node tools/check.js broadcast",
+      "module_ids": [
+        "domain/broadcast",
+        "domain/broadcast-config",
+        "domain/broadcast-schedule",
+        "domain/broadcast-sample",
+        "domain/broadcast-snapshot",
+        "domain/views",
+        "domain/controls",
+        "tools/broadcast-check"
+      ]
     }
   ],
   "complexity": {
@@ -356,7 +407,8 @@
       "双人赛况",
       "争先计分",
       "逐轮回看",
-      "赛况保存"
+      "赛况保存",
+      "赛场广播"
     ]
   }
 }

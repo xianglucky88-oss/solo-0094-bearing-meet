@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { turn } from '../domain/match.js';
 import { candidates } from '../domain/evidence.js';
 import { sector } from '../domain/bearing.js';
+import { verifyBroadcast } from './broadcast-check.js';
 export function verify(product, view) {
     const sample = product.sample(), initial = product.load(sample);
     assert.equal(initial.player.tick, 0);
@@ -20,5 +21,7 @@ export function verify(product, view) {
         assert.equal(result.rows.length, 3);
     if (view.id === 'windows')
         assert.equal(result.rows.length, 3);
+    if (view.id === 'broadcast')
+        verifyBroadcast(product);
     return result;
 }

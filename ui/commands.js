@@ -26,6 +26,8 @@ export function commands(product, state, render) {
         const button = element('button', control.label);
         button.type = 'button';
         button.disabled = !!control.disabled;
+        if (control.title)
+            button.title = control.title;
         button.onclick = () => run();
         return button;
     });

@@ -1,6 +1,6 @@
 import { svg, line, circle, text } from './svg.js';
 import { key } from './terrain.js';
-export function map(state, highlights = [], traces = []) {
+export function map(state, highlights = [], traces = [], marks = []) {
     const { field, player, bot } = state, size = field.size * 38;
     const center = ([x, y]) => [x * 38 + 27, y * 38 + 27];
     let body = '';
@@ -15,11 +15,18 @@ export function map(state, highlights = [], traces = []) {
         const [x, y] = center(r.at), angle = r.sector * Math.PI / 4;
         body += line(x, y, x + 26 * Math.cos(angle), y + 26 * Math.sin(angle), '#ffd28c', 2);
     }
+    for (const mark of marks) {
+        const [x, y] = center(mark.point);
+        const color = mark.color ?? '#8fd6ff';
+        body += `<circle cx="${x}" cy="${y}" r="15" fill="none" stroke="${color}" stroke-width="2.5"/>`;
+        body += text(x - 5, y + 5, mark.label, color);
+    }
     for (const f of player.finds) {
         const [x, y] = center(f.point);
         body += text(x - 4, y + 4, f.id, '#fff');
     }
     const [bx, by] = center(bot.point), [px, py] = center(player.point);
     body += circle(bx + 4, by - 4, 8, '#f2a983') + circle(px - 4, py + 4, 8, '#bee468');
-    return { svg: svg(size + 16, size + 16, body, '场地图，绿点为玩家，橙点为对手') };
+    const label = marks.length ? '场地图，绿点为玩家，橙点为对手，蓝环为广播公告台格' : '场地图，绿点为玩家，橙点为对手';
+    return { svg: svg(size + 16, size + 16, body, label) };
 }

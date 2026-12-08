@@ -10,9 +10,11 @@ const render = () => {
 };
 bind(source => {
     replaceSource(product, state, source);
+    if (source?.broadcast)
+        state.view = product.views.some(view => view.id === 'broadcast') ? 'broadcast' : state.view;
     document.querySelector('#source-text').value = JSON.stringify(state.source, null, 2);
     render();
-}, () => product.sample(), message => { document.querySelector('#notice').textContent = message; });
+}, () => product.sample(), message => { document.querySelector('#notice').textContent = message; }, () => product.broadcastSample());
 replaceSource(product, state, product.sample());
 document.querySelector('#source-text').value = JSON.stringify(state.source, null, 2);
 render();

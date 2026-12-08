@@ -1,5 +1,5 @@
 import { readSource } from './read-source.js';
-export function bind(apply, sample, feedback) {
+export function bind(apply, sample, feedback, broadcastSample) {
     const editor = document.querySelector('#source-text');
     const file = document.querySelector('#source-file');
     document.querySelector('#apply').onclick = () => {
@@ -25,4 +25,7 @@ export function bind(apply, sample, feedback) {
         }
     };
     document.querySelector('#reset').onclick = () => apply(sample());
+    const broadcastButton = document.querySelector('#broadcast-sample');
+    if (broadcastButton && broadcastSample)
+        broadcastButton.onclick = () => apply(broadcastSample());
 }
